@@ -16,6 +16,8 @@ Sebastiane’s stored image is the named flat lay only.
 
 The studio photographs in `public/brand/` were a substitute catalog. They are no longer used as the products.
 
+`public/brand/mono.png` is original artwork used on the concept rail and piece cards (Dec 2026 test-site handoff). No new third-party campaign imagery was added for the grain hero or garment rail.
+
 ## Captures
 
 The supplied screenshots do not include mobile collection, product, cart, or search; a full desktop home; a collection footer; or any motion. Those states are not filled in from memory. The ledger is `docs/FIDELITY.md`.

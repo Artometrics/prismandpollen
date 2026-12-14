@@ -1,0 +1,64 @@
+---
+const concepts: [string, string, string][] = [
+  ["#17141a", "#2c2630", "Concept 01"],
+  ["#5a0b16", "#7d1626", "Concept 02"],
+  ["#d9cdb8", "#b8a98f", "Concept 03"],
+  ["#2b2d33", "#43464e", "Concept 04"],
+  ["#1d2b22", "#304a3a", "Concept 05"],
+  ["#3a2230", "#573248", "Concept 06"],
+];
+---
+
+<section class="pp-rail-section" id="pp-garment-rail" aria-labelledby="pp-rail-title">
+  <h2 class="pp-rail-section__title" id="pp-rail-title">The rail</h2>
+  <p class="pp-rail-section__hint">
+    Concept placeholders — monogram knit study. Nothing here is for sale.
+  </p>
+  <div class="pp-rail-scroll">
+    <div class="pp-rail" data-garment-rail>
+      <div class="pp-rail__bar" aria-hidden="true"></div>
+      {
+        concepts.map(([fill, stroke, label], index) => (
+          <button
+            type="button"
+            class="pp-garment"
+            data-garment-item
+            aria-pressed={index === 0 ? "true" : "false"}
+            aria-label={label}
+          >
+            <svg class="pp-garment__hanger" data-garment-hanger viewBox="0 0 60 70" aria-hidden="true">
+              <path
+                d="M30 6c-6 0-9 5-4 9l4 8L6 62h48L30 23"
+                fill="none"
+                stroke="#a9abb0"
+                stroke-width="3"></path>
+            </svg>
+            <div class="pp-garment__body">
+              <svg viewBox="0 0 300 380" aria-hidden="true">
+                <defs>
+                  <pattern id={`pp-knit-${index}`} width="6" height="6" patternUnits="userSpaceOnUse">
+                    <rect width="6" height="6" fill={fill} />
+                    <path d="M0 3h6" stroke={stroke} stroke-width="1.2" />
+                  </pattern>
+                </defs>
+                <path
+                  d="M80 30 L112 14 Q150 40 188 14 L220 30 L292 92 L268 340 L232 340 L230 170 L232 368 L68 368 L70 170 L68 340 L32 340 L8 92 Z"
+                  fill={`url(#pp-knit-${index})`}
+                  stroke="#000"
+                  stroke-opacity="0.5"></path>
+                <path d="M150 34 V366" stroke="#000" stroke-opacity="0.55" stroke-width="3"></path>
+              </svg>
+              <img src="/brand/mono.png" alt="" width="120" height="74" loading="lazy" decoding="async" />
+            </div>
+            <span class="pp-garment__caption">{label}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initGarmentRail } from "../scripts/garment-rail";
+  initGarmentRail();
+</script>
