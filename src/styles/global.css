@@ -1644,6 +1644,332 @@ label.check {
 }
 .search-dialog .search-body { width: min(980px, 90vw); margin: 0 auto 28px; }
 .footer-lockup { width: 260px; }
+
+.pp-concept-band {
+  background: #090405;
+  color: #efe4d4;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.pp-grain-hero {
+  display: flex;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 48px) 16px clamp(20px, 4vw, 36px);
+}
+
+.pp-grain-hero__card {
+  position: relative;
+  width: min(1500px, 92vw);
+  min-height: clamp(320px, 62vh, 720px);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  isolation: isolate;
+}
+
+.pp-grain-hero__fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    #110d23 0%,
+    #38264f 38%,
+    #6e4369 62%,
+    #dab9b1 100%
+  );
+  z-index: 0;
+}
+
+.pp-grain-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: none;
+}
+
+.pp-grain-hero--webgl .pp-grain-hero__canvas {
+  display: block;
+}
+
+.pp-grain-hero--webgl .pp-grain-hero__fallback {
+  opacity: 0.35;
+}
+
+.pp-grain-hero__copy {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.pp-grain-hero__wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(48px, 9vw, 132px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 4px 40px rgba(20, 5, 30, 0.5);
+}
+
+.pp-grain-hero__sub {
+  margin: 18px 0 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #f6e3da;
+}
+
+.pp-rail-section {
+  padding: 8px 16px 12px;
+  text-align: center;
+}
+
+.pp-rail-section__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1;
+  color: #fff;
+}
+
+.pp-rail-section__hint {
+  margin: 12px auto 20px;
+  max-width: 36rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a98898;
+  line-height: 1.5;
+}
+
+.pp-rail-scroll {
+  width: min(1500px, 94vw);
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.pp-rail {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 52vw, 620px);
+  margin: 0 auto;
+  perspective: 1100px;
+}
+
+.pp-rail__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 70px;
+  height: 8px;
+  border-radius: 6px;
+  background: linear-gradient(#8d8f94, #3a3b3f);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.pp-garment {
+  position: absolute;
+  top: 60px;
+  width: 230px;
+  height: 480px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  transform: rotateY(-38deg);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+  cursor: pointer;
+  text-align: center;
+}
+
+.pp-garment:focus-visible {
+  outline: 1px solid #f6e3da;
+  outline-offset: 4px;
+}
+
+.pp-garment__hanger {
+  position: absolute;
+  left: 85px;
+  top: 0;
+  width: 60px;
+  height: 70px;
+  transform-origin: 50% 0;
+}
+
+.pp-garment__body {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  width: 230px;
+  height: 290px;
+}
+
+.pp-garment__body svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.6));
+}
+
+.pp-garment__body img {
+  position: absolute;
+  left: 58%;
+  top: 30%;
+  width: 26%;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 2px #000);
+}
+
+.pp-garment__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 360px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.pp-garment.is-face .pp-garment__caption {
+  opacity: 1;
+}
+
+.pp-concepts {
+  padding: 20px 16px clamp(40px, 8vw, 64px);
+  text-align: center;
+}
+
+.pp-concepts__title {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 88px);
+  line-height: 1;
+  color: #fff;
+}
+
+.pp-concepts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: min(1300px, 92vw);
+  margin: 0 auto;
+}
+
+.pp-concepts__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #12080a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pp-concepts__card--static {
+  cursor: default;
+}
+
+.pp-concepts__art {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+}
+
+.pp-concepts__art img {
+  width: 55%;
+  height: auto;
+}
+
+.pp-concepts__label {
+  margin: 0;
+  padding: 14px 12px 18px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.pp-concepts__label small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #a98898;
+}
+
+@media (max-width: 700px) {
+  .pp-rail-scroll {
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .pp-rail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: max-content;
+    min-width: 100%;
+    height: 520px;
+    padding: 0 8vw 0 4vw;
+    perspective: none;
+  }
+
+  .pp-rail__bar {
+    left: 4vw;
+    right: 4vw;
+  }
+
+  .pp-garment {
+    position: relative;
+    left: auto !important;
+    flex: 0 0 min(72vw, 280px);
+    scroll-snap-align: center;
+    display: inline-block;
+    margin-right: 12px;
+    vertical-align: top;
+    transform: rotateY(0deg) translateZ(0) !important;
+  }
+
+  .pp-garment__caption {
+    opacity: 1;
+  }
+
+  .pp-concepts__grid {
+    grid-template-columns: 1fr;
+    width: 78vw;
+  }
+
+  .pp-concepts__art {
+    aspect-ratio: 16 / 11;
+  }
+
+  .pp-concepts__art img {
+    width: 30%;
+  }
+
+  .pp-concepts__label {
+    font-size: 17px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #add-to-cart.is-loading::after,

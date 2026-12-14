@@ -1,5 +1,8 @@
 ---
 import Base from "../components/Base.astro";
+import ConceptPieces from "../components/ConceptPieces.astro";
+import GarmentRail from "../components/GarmentRail.astro";
+import GrainHero from "../components/GrainHero.astro";
 import Ornament from "../components/Ornament.astro";
 
 const explore = [
@@ -40,6 +43,11 @@ const featured = [
 ---
 
 <Base title="Prism & Pollen" description="Homepage preview from the captured reference. Nothing is for sale.">
+  <div class="pp-concept-band">
+    <GrainHero />
+    <GarmentRail />
+    <ConceptPieces />
+  </div>
   <section class="hero" id="hero">
     <picture>
       <source media="(min-width: 900px)" srcset="/campaign/HP_HERO_DESKTOP_HOLIDAY_2_2026_ANISE_V5.jpg" />

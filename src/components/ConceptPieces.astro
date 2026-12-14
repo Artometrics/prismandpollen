@@ -1,0 +1,35 @@
+---
+const pieces = [
+  { title: "Cardigan", note: "concept", href: "/collections/knitwear" },
+  { title: "Monogram", note: "concept", href: null },
+  { title: "Pattern", note: "concept", href: null },
+];
+---
+
+<section class="pp-concepts" id="pp-concept-pieces" aria-labelledby="pp-concepts-title">
+  <h2 class="pp-concepts__title" id="pp-concepts-title">Pieces</h2>
+  <div class="pp-concepts__grid">
+    {
+      pieces.map((piece) => {
+        const inner = (
+          <>
+            <div class="pp-concepts__art">
+              <img src="/brand/mono.png" alt="" width="200" height="124" loading="lazy" decoding="async" />
+            </div>
+            <p class="pp-concepts__label">
+              {piece.title} · {piece.note}
+              <small>PLACEHOLDER</small>
+            </p>
+          </>
+        );
+        return piece.href ? (
+          <a class="pp-concepts__card" href={piece.href}>
+            {inner}
+          </a>
+        ) : (
+          <article class="pp-concepts__card pp-concepts__card--static">{inner}</article>
+        );
+      })
+    }
+  </div>
+</section>
